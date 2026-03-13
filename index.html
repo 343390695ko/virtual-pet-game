@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="可爱的虚拟宠物陪伴游戏">
+    <title>电子宠物 - 虚拟宠物陪伴</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23667eea' width='192' height='192' rx='32'/><text x='96' y='120' font-size='100' text-anchor='middle'>🐾</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <h1>电子宠物乐园</h1>
+            </div>
+            <div class="user-info">
+                <div class="coins">
+                    <i class="fas fa-coins"></i>
+                    <span id="coins">100</span>
+                </div>
+                <div class="level">
+                    <i class="fas fa-star"></i>
+                    <span>等级: <span id="level">1</span></span>
+                </div>
+                <button class="inventory-btn" id="inventory-btn">
+                    <i class="fas fa-box-open"></i>
+                    <span>背包</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 左侧：宠物区域 -->
+            <section class="pet-section">
+                <div class="pet-container">
+                    <div class="pet-stage">
+                        <!-- 客厅元素 -->
+                        <div class="window"></div>
+                        <div class="sofa"></div>
+                        <!-- 宠物 -->
+                        <div class="pet-wrapper">
+                            <div class="pet" id="pet">
+                                <!-- SVG宠物将通过JS渲染 -->
+                            </div>
+                        </div>
+                        <div class="pet-accessories" id="pet-accessories"></div>
+                    </div>
+                    <div class="pet-name">
+                        <h2 id="pet-name">小可爱</h2>
+                        <div class="pet-info">
+                            <span class="pet-age" id="pet-age">幼年期</span>
+                            <span class="status-tag" id="pet-mood">开心</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 宠物状态条 -->
+                <div class="status-bars">
+                    <div class="status-item">
+                        <label><i class="fas fa-heart"></i> 生命值</label>
+                        <div class="bar-container">
+                            <div class="bar" id="health-bar" style="width: 90%"></div>
+                            <span class="bar-value" id="health-value">90/100</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <label><i class="fas fa-utensils"></i> 饱食度</label>
+                        <div class="bar-container">
+                            <div class="bar" id="hunger-bar" style="width: 60%"></div>
+                            <span class="bar-value" id="hunger-value">60/100</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <label><i class="fas fa-smile"></i> 快乐度</label>
+                        <div class="bar-container">
+                            <div class="bar" id="happiness-bar" style="width: 80%"></div>
+                            <span class="bar-value" id="happiness-value">80/100</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <label><i class="fas fa-shower"></i> 清洁度</label>
+                        <div class="bar-container">
+                            <div class="bar" id="cleanliness-bar" style="width: 70%"></div>
+                            <span class="bar-value" id="cleanliness-value">70/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 每日任务 -->
+                <div class="mini-tasks">
+                    <h4><i class="fas fa-tasks"></i> 每日任务</h4>
+                    <div class="mini-tasks-list" id="mini-tasks-list">
+                        <!-- 任务将通过JS动态生成 -->
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 右侧：交互区域 -->
+            <section class="interaction-section">
+                <!-- 互动按钮 -->
+                <div class="action-buttons">
+                    <h3><i class="fas fa-hand-pointer"></i> 与宠物互动</h3>
+                    <div class="buttons-grid">
+                        <button class="action-btn feed-btn" data-action="feed">
+                            <i class="fas fa-utensils"></i>
+                            <span>喂食</span>
+                        </button>
+                        <button class="action-btn play-btn" data-action="play">
+                            <i class="fas fa-gamepad"></i>
+                            <span>玩耍</span>
+                        </button>
+                        <button class="action-btn clean-btn" data-action="clean">
+                            <i class="fas fa-shower"></i>
+                            <span>清洁</span>
+                        </button>
+                        <button class="action-btn heal-btn" data-action="heal">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>治疗</span>
+                        </button>
+                        <button class="action-btn sleep-btn" data-action="sleep">
+                            <i class="fas fa-bed"></i>
+                            <span>睡觉</span>
+                        </button>
+                        <button class="action-btn train-btn" data-action="train">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>训练</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 道具展架 -->
+                <div class="item-stand">
+                    <h3><i class="fas fa-th-large"></i> 道具展架</h3>
+                    <p class="item-stand-hint">点击直接使用</p>
+                    <div class="item-stand-grid" id="quick-items">
+                        <!-- 道具展架将通过JS渲染 -->
+                    </div>
+                </div>
+
+                <!-- 商店 -->
+                <div class="shop-section">
+                    <h3><i class="fas fa-store"></i> 宠物商店</h3>
+                    <div class="shop-items" id="shop-items">
+                        <!-- 商品将通过JS动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 服饰美容 -->
+                <div class="fashion-section">
+                    <h3><i class="fas fa-tshirt"></i> 服饰美容</h3>
+                    <div class="fashion-tabs">
+                        <button class="tab-btn active" data-tab="clothes">宠物服装</button>
+                        <button class="tab-btn" data-tab="beauty">美容造型</button>
+                        <button class="tab-btn" data-tab="accessories">配饰</button>
+                    </div>
+                    <div class="fashion-content">
+                        <div class="tab-panel active" id="clothes-panel">
+                            <div class="fashion-items" id="clothes-items"></div>
+                        </div>
+                        <div class="tab-panel" id="beauty-panel">
+                            <div class="fashion-items" id="beauty-items"></div>
+                        </div>
+                        <div class="tab-panel" id="accessories-panel">
+                            <div class="fashion-items" id="accessories-items"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 消息区域 -->
+        <div class="message-area" id="message-area">
+            <div class="message" id="message">
+                <i class="fas fa-comment-dots"></i>
+                <span>欢迎来到电子宠物乐园！我是你的新朋友，让我们开始冒险吧！</span>
+            </div>
+        </div>
+
+        <!-- 统计面板 -->
+        <div class="stats-panel">
+            <div class="stats-item">
+                <i class="fas fa-calendar-day"></i>
+                <span>天数: <span id="days">1</span></span>
+            </div>
+            <div class="stats-item">
+                <i class="fas fa-trophy"></i>
+                <span>成就: <span id="achievements">0</span></span>
+            </div>
+            <div class="stats-item">
+                <i class="fas fa-heart"></i>
+                <span>好感度: <span id="affection">50</span></span>
+            </div>
+            <div class="stats-item">
+                <i class="fas fa-expand-arrows-alt"></i>
+                <span>经验值: <span id="exp">0</span>/100</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框：宠物选择 -->
+    <div class="modal" id="pet-select-modal">
+        <div class="modal-content">
+            <h2>选择你的宠物伙伴</h2>
+            <div class="pet-options">
+                <div class="pet-option" data-pet="cat">
+                    <div class="pet-icon cat-icon"></div>
+                    <h3>猫咪</h3>
+                    <p>可爱又独立的小猫</p>
+                </div>
+                <div class="pet-option" data-pet="dog">
+                    <div class="pet-icon dog-icon"></div>
+                    <h3>小狗</h3>
+                    <p>忠诚活泼的好朋友</p>
+                </div>
+                <div class="pet-option" data-pet="rabbit">
+                    <div class="pet-icon rabbit-icon"></div>
+                    <h3>兔子</h3>
+                    <p>温柔可爱的伙伴</p>
+                </div>
+            </div>
+            <button class="btn confirm-btn" id="confirm-pet">确认选择</button>
+        </div>
+    </div>
+
+    <!-- 模态框：背包 -->
+    <div class="modal" id="inventory-modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-box-open"></i> 我的背包</h2>
+            <div class="inventory-tabs">
+                <button class="tab-btn active" data-inv="food">食物</button>
+                <button class="tab-btn" data-inv="fashion">服饰</button>
+                <button class="tab-btn" data-inv="other">其他</button>
+            </div>
+            <div class="inventory-list" id="inventory-list">
+                <!-- 背包物品将通过JS渲染 -->
+            </div>
+            <button class="btn confirm-btn" id="close-inventory">关闭</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 注册Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker注册成功:', reg.scope))
+                    .catch(err => console.log('Service Worker注册失败:', err));
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# 临时文件
+.cowork-temp/
+*.tar.gz
+
+# 项目目录（只保留网站根目录文件）
+virtual-pet/
+virtual-pet-website/
+game_education_scripts/
+SKILLs/
+dist/
+
+# 系统文件
+.DS_Store
+Thumbs.db
